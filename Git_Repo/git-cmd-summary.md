@@ -49,4 +49,7 @@ git config http.postBuffer 5242880003					// 设置最大大小500M
 
 git submodule update --init --recursiv
 
+# modify last commit Author and Committer
+git commit --amend --reset-author --no-edit
+
 ```

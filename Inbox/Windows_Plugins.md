@@ -1,7 +1,6 @@
 | Name               | Link                                        | Explain                   |
 | ------------------ | ------------------------------------------- | ------------------------- |
 | VC_redist.x64      | https://my.visualstudio.com/Downloads/      | Vc_Plugins                |
-| cursor-free-vip    | https://github.com/yeongpin/cursor-free-vip | to trach cursor no access |
 | DirectXRepair      | DirectX组件及VC++库文件状态检测修复                     |                           |
 | vc_mbcsmfc.exe     | visual studio MFC补丁                         | 显示中文字符                    |
 | WPFToolkit.exe     | WPF控件补充                                     | 弥补原生 WPF 控件不够用的问题         |
