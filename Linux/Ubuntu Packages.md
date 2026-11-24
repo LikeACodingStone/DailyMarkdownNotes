@@ -85,6 +85,9 @@ echo 'export PATH="$HOME/.npm-global/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
 
 npm install -g @openai/codex        # example; no sudo needed
+
+#claude
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
 Verify:
