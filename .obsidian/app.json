@@ -6,5 +6,6 @@
     "downscalePercent": 100
   },
   "alwaysUpdateLinks": true,
-  "attachmentFolderPath": "_assets/_Images"
+  "attachmentFolderPath": "_assets/_Images",
+  "promptDelete": false
 }

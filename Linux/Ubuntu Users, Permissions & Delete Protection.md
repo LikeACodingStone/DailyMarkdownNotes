@@ -24,7 +24,7 @@ sudo adduser ccs3
 # Add a user to a group
 sudo usermod -aG ccs2grp ccs1
 
-# Give a user admin rights
+# Give a user root rights
 sudo usermod -aG sudo ccs1
 
 # Give a user + group ownership of a path
