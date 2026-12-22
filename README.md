@@ -2,6 +2,8 @@
 
 按主题找笔记；不知道放哪里时，先放 Inbox。Git 保存历史，Gist 分享选定笔记。
 
+🔒 [Private notes (password required)](https://likeacodingstone.github.io/DailyMarkdownNotes/private.html)
+
 <!-- BEGIN AUTO NAVIGATION -->
 
 ## Linux
