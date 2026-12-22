@@ -41,6 +41,8 @@
     nav { width: auto; border-right: 0; border-bottom: 1px solid var(--line); }
     main { padding: 12px 16px; }
   }
+  nav summary { padding: 3px 8px; cursor: pointer; font-weight: 600; }
+  nav details > :not(summary) { margin-left: 14px; }
   a { color: var(--accent); }
   a.missing { opacity: .5; }
   h1, h2, h3 { line-height: 1.3; }
@@ -255,7 +257,11 @@ function markdown(source, path, depth) {
 
 function open(file, heading) {
   view.replaceChildren();
-  for (const a of nav.children) a.classList.toggle('active', a.dataset.path === file.p);
+  for (const a of nav.querySelectorAll('a')) {
+    const active = a.dataset.path === file.p;
+    a.classList.toggle('active', active);
+    for (let box = active && a.closest('details'); box; box = box.parentElement.closest('details')) box.open = true;
+  }
   let text = null;
   if (!MIME[extension(file.p)] && !file.data.includes(0)) {
     try { text = new TextDecoder('utf-8', { fatal: true }).decode(file.data); } catch {}
@@ -272,15 +278,27 @@ function start(list) {
   for (const item of list) files.set(item.p, { p: item.p, data: bytes(item.b) });
   const sorted = [...files.values()].sort((a, b) =>
     (extension(b.p) === 'md') - (extension(a.p) === 'md') || a.p.localeCompare(b.p));
+  // One collapsible entry per folder; folders come before files.
+  const folders = new Map([['', nav]]);
+  const folder = path => {
+    if (!folders.has(path)) {
+      const parent = folder(path.split('/').slice(0, -1).join('/'));
+      const box = el('details');
+      box.append(el('summary', '📁 ' + baseName(path)));
+      parent.insertBefore(box, parent.querySelector(':scope > a'));
+      folders.set(path, box);
+    }
+    return folders.get(path);
+  };
   for (const file of sorted) {
-    const link = el('a', file.p.replace(/\.md$/i, ''));
+    const link = el('a', baseName(file.p).replace(/\.md$/i, ''));
     link.dataset.path = file.p;
     link.onclick = () => open(file);
-    nav.append(link);
+    folder(file.p.split('/').slice(0, -1).join('/')).append(link);
   }
   document.getElementById('lock').hidden = true;
   document.getElementById('app').hidden = false;
-  open(sorted[0]);
+  open(sorted.find(file => !file.p.includes('/')) || sorted[0]);
 }
 
 const input = document.getElementById('password');
