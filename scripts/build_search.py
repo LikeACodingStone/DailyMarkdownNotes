@@ -35,7 +35,7 @@ def read_text(path):
 def main():
     docs = []
     for name in tracked_files():
-        if name == '.gitignore' or SKIP_DIRS.intersection(Path(name).parts[:-1]):
+        if name in ('.gitignore', 'private.html') or SKIP_DIRS.intersection(Path(name).parts[:-1]):
             continue
         text = read_text(ROOT / name)
         if text is not None:
@@ -52,6 +52,9 @@ def main():
     target = ROOT / '_site' / 'index.html'
     target.parent.mkdir(exist_ok=True)
     target.write_text(template.replace('__DATA__', payload), encoding='utf-8')
+    locked = ROOT / 'private.html'
+    if locked.is_file():
+        (target.parent / 'private.html').write_bytes(locked.read_bytes())
     print(f'Indexed {len(docs)} files -> {target}')
 
 

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Private</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 16px; }
+  input, button { padding: 10px; font-size: 16px; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 8px; border: 1px solid #8886; }
+  img { max-width: 100%; }
+  summary { padding: 6px 0; cursor: pointer; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<h1>Private</h1>
+<form id="form">
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password" required autofocus>
+  <button>Open</button>
+</form>
+<p id="status"></p>
+<div id="files"></div>
+<script type="application/json" id="data">{"iterations": 600000, "salt": "MatXSsxozmZ4fNkuVjjsOw==", "iv": "mvEVpo1jSMN61RIy", "data": "yz2MMLQPr4NkkbD4PNrKfgINuARwv6W2R+0YXOJVTtPsrj1bGhVidgQKN24WQ/49VqWt0l4mX/n6rPL29JRilOhnN51ZPljk2Pw/XOphos2DzLCMkKh0NiPUkVjWlPrW06PKPh2qHqxmKpWzySgfct8ufsdmwVsEJ+uu6bXb320PL/bg4A9XvhoFNcvBD1pgKUrzOyBuxdnsPiCv4S47hxeNQqdtJaUYzSbSgJF1Mf385jeVs1MTyLJprFz/0EdeVJ3N/09uV6t4g0XVteXI0wwiw/s4L6l9cjftEsnrpqu1WyVIH7ad0lepWbMB1AdFVAg++Am0wBprEKkE0NUvi3b8xDCuXZuA1sy7mT4RFPFHX4NiX9FcRCm8nEmkt4YMwFPd3unCuJHuu5BFeLVTPvedjiQeKDzmjXe1RzPtPgmTKwbinwRL6VhjBenqjV8pvXOM9Pa5d3+JMa9oddi//VrRBHXTUrQKN0dUKYyPrb2O+vJOpK28J+p1PLIiw1IFcFVeeL37SkSJsa8qnmZjkl1riOqIXfQGj1YOWmrNJgvVL4qDIvSc7csNKzLu6afx1Q2g6cO0JkCgMkJxbdLjnVIevbcrzZZD+dsAf5PQzaJ+CjI="}</script>
+<script>
+const box = JSON.parse(document.getElementById('data').textContent);
+const form = document.getElementById('form');
+const status = document.getElementById('status');
+const list = document.getElementById('files');
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const IMAGES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif',
+                 webp: 'image/webp', svg: 'image/svg+xml' };
+
+async function decrypt(password) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password),
+    'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', hash: 'SHA-256', salt: bytes(box.salt), iterations: box.iterations },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(box.iv) }, key, bytes(box.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+// Text is shown as text, never as HTML; images inline; anything else as a download.
+function show(file) {
+  const item = document.createElement('details');
+  const title = document.createElement('summary');
+  title.textContent = file.p;
+  item.append(title);
+  const data = bytes(file.b);
+  const name = file.p.split('/').pop();
+  const type = IMAGES[name.split('.').pop().toLowerCase()];
+  let text = null;
+  if (!type && !data.includes(0)) {
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(data); } catch {}
+  }
+  if (text !== null) {
+    const pre = document.createElement('pre');
+    pre.textContent = text;
+    item.append(pre);
+  } else {
+    const url = URL.createObjectURL(new Blob([data], { type: type || 'application/octet-stream' }));
+    const node = document.createElement(type ? 'img' : 'a');
+    if (type) { node.src = url; node.alt = name; }
+    else { node.href = url; node.download = name; node.textContent = 'Download ' + name; }
+    item.append(node);
+  }
+  list.append(item);
+}
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  status.textContent = 'Decrypting…';
+  try {
+    const files = await decrypt(document.getElementById('password').value);
+    form.remove();
+    status.textContent = `${files.length} files`;
+    files.forEach(show);
+  } catch {
+    status.textContent = 'Wrong password.';
+  }
+});
+</script>
+</body>
+</html>
