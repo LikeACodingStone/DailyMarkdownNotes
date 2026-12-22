@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Copy movie notes and the latest bookmarks from a folder into Sean/.
+"""Copy movie notes and the latest bookmarks from folders into Sean/.
 
-  python3 scripts/import_to_sean.py <folder>
+  python3 scripts/import_to_sean.py <folder> [<folder> ...]
 
-- every movies_details folder under <folder> is copied to Sean/movies_details
+- every movies_details folder under them is copied to Sean/movies_details
 - the newest export in FreeDark_0004_All_Weblinks/bookmarks is copied to Sean/bookmarks
   and turned into Sean/bookmarks.md
 Both are replaced on every run, so edit the originals, not the copies.
+Then lock_private.py asks for the password and rebuilds private.html.
 """
 import os
 import re
@@ -117,11 +118,15 @@ def copy_bookmarks(exports):
     print(f'{latest.name} -> Sean/bookmarks.md ({count} links)')
 
 
-def main(folder):
-    root = Path(folder).expanduser().resolve()
-    if not root.is_dir():
-        sys.exit(f'Not a folder: {root}')
-    movies, exports = scan(root)
+def main(folders):
+    movies, exports = [], []
+    for folder in folders:
+        root = Path(folder).expanduser().resolve()
+        if not root.is_dir():
+            sys.exit(f'Not a folder: {root}')
+        found = scan(root)
+        movies += [p for p in found[0] if p not in movies]
+        exports += [p for p in found[1] if p not in exports]
     SEAN.mkdir(exist_ok=True)
     if movies:
         copy_movies(movies)
@@ -132,8 +137,13 @@ def main(folder):
     else:
         print('No bookmark export found; Sean/bookmarks.md left as it was.')
 
+    if movies or exports:
+        # Imported here so that the copying above works even without cryptography.
+        import lock_private
+        lock_private.lock()
+
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
+    if len(sys.argv) < 2:
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(sys.argv[1:])
