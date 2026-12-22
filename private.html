@@ -10,7 +10,26 @@
   :root { color-scheme: light dark; --line: #8884; --accent: #7c5cff; }
   body { font: 16px/1.6 system-ui, sans-serif; margin: 0; }
   input, button { padding: 10px; font-size: 16px; }
-  #lock { padding: 16px; }
+  #lock { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+          box-sizing: border-box; background: linear-gradient(135deg, #4f46e5, #9333ea 50%, #ec4899); }
+  #lock[hidden] { display: none; }
+  .card { width: 100%; max-width: 360px; box-sizing: border-box; padding: 36px 30px 24px; text-align: center;
+          background: Canvas; color: CanvasText; border-radius: 20px; box-shadow: 0 24px 60px #0005; }
+  .icon { width: 72px; height: 72px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center;
+          font-size: 34px; background: linear-gradient(135deg, #6366f1, #ec4899); box-shadow: 0 8px 20px #9333ea66; }
+  .card h1 { margin: 0; font-size: 26px; }
+  .card .hint { margin: 4px 0 22px; opacity: .65; }
+  .card input, .card button { width: 100%; box-sizing: border-box; border-radius: 10px; padding: 12px 14px; }
+  .card input { border: 2px solid var(--line); background: transparent; color: inherit; text-align: center; outline: none; }
+  .card input:focus { border-color: #9333ea; box-shadow: 0 0 0 4px #9333ea33; }
+  .card button { margin-top: 12px; border: 0; color: #fff; font-weight: 600; cursor: pointer;
+          background: linear-gradient(135deg, #6366f1, #9333ea, #ec4899); }
+  .card button:hover { filter: brightness(1.1); }
+  .card button:disabled { opacity: .6; cursor: wait; }
+  #status { min-height: 1.6em; margin: 12px 0 0; }
+  #status.error { color: #e11d48; font-weight: 600; }
+  .shake { animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
   #app { display: flex; min-height: 100vh; }
   #app[hidden] { display: none; }
   nav { width: 240px; flex: none; border-right: 1px solid var(--line); padding: 12px; overflow-wrap: anywhere; }
@@ -45,12 +64,17 @@
 </head>
 <body>
 <div id="lock">
-  <h1>Private</h1>
-  <form id="form">
-    <input id="password" type="password" placeholder="Password" autocomplete="current-password" required autofocus>
-    <button>Open</button>
-  </form>
-  <p id="status"></p>
+  <div class="card" id="card">
+    <div class="icon">🔒</div>
+    <h1>Sean</h1>
+    <p class="hint">请输入密码 · Enter password</p>
+    <form id="form">
+      <input id="password" type="password" placeholder="••••••••" aria-label="Password"
+             autocomplete="current-password" enterkeyhint="go" required autofocus>
+      <button id="open">解锁 Unlock</button>
+    </form>
+    <p id="status" role="status"></p>
+  </div>
 </div>
 <div id="app" hidden><nav id="files"></nav><main id="view"></main></div>
 <script type="application/json" id="data">{"iterations": 600000, "salt": "PfgIvoZrQrrCJ2d4vA6KyQ==", "iv": "uEsfYgFRUcsAyBju", "data": "3NelJJ/lZpHD7+GQbwLWqpNLB79GkkE46HTVBf+mkDh9FFyH4PhkgbgkOOR15pNW/1ie5fOZWG09xaIo3EZTSyqu4S5iW3r9odo4wCSsZGDCUEj6sB4eMYHoFgbFGgZWtGiIA0R4lj++MDVMi6e9I1jpTuZhqELMrmWcpGESW8SZFDF4fzyjlwtJHHY12zKDsANIu4O7YTPpjj3W9N/ao4NV9nbVQJCENTAEU+87WzysOxpvbCXX2vwml1RGJWeT2rTVsJJpVOD9UkB4E8xFh2+vOoIve6lV5AG+HaSsv9OU6uiUmx54gD/aVSFtE48wNPTIZFUBl0m2wnF0uK4Zgb/l6iOiJ3eWoUHEuwwqX7kNTeMTjjhDs4hWUmw4ExcVSXfaPmZisYAvJn4fVU0R3REZYW8apkXGNP/ZQNCyG4c6sWculVKSLr9uaTxLQtnS1acQ/JcryR3OGmQEcwLMshxCNVyK3DFi0PRPeMCYjlW9Vi2ktUnzMgGhcEq68gEeNUjsgQnJNLUP5XoRR0DeXPH+M7sD3Zmp7zsnHOgbw9oAkeAZuDoheP8Wbyrr3zKIEAviNttTD2F8UByLDgodPLUVmweRoW91cEQgxK+Bi3lrRp9XEdzB+yEPLfFzgGod67GigB3nJJwh+lhzEV8I+GEbYv3RJehzePrOsFBM+FanewgtGNGGpi903b2W5MBQG3hJjx1lc4pEeZGr5WGpXR7JTwxc6Dz/42EEBDefoJZ5OYFT4rDDNDDPx1X2L/riJ40Wujw+vW1E0p3IyYzjh8gRZWXRxGS4pxqNA+iGMPhJ5CguSpU21Ce3iRMSM/xFwY0ianpHoVAV4FPbKLmhUohPTfWLincdi2Oxnq+ByrjEH8t88zpv6iNTu9LEhbpOPtryUDce6LqdbNoJCfVTmPC++MDlUbicAxnk8sCF1X5mWne/86ktrfOHZDq9aa1iIdKiaCkRFafYR+g3hk1eqiEf+mKcOrh/FZYT2tKvMofaQLyA8ge6EwL+sC2USk7tdl3iVkB99nJLFE7iShZQsURlX+FmR4rmmMVpqi0gJjtIKT/dK/4b5//m49GLNrYIThqHyhy7OC9j52WasFPJnvydfsilEQMU1PpA/SkXQD1fAK5OhSXRH2N4DPAVHGmcr1jsUxQFn2MV308e8jMCMKMYWWvm4+QBujpTFWnFiSOSCzvZaP+NI7LMR///DpkNvlcGqiBMxDh3TvsDvBcf3LGn6Sm6mQi1Ko2VMjfALSTLKimu06BIv9w5Tcew5FawAwf414nikblHUL9TqBNe5YiN4/0yV8s84us6iX0nbvjbRq/9c9njfNAh2cHzLEp7lGLZZoX8O5dTBpdWbawCQk2TCbcebEC40xC4YT4ugwUC84rLcMROxxwIkofYqVWZkSFHJYI79D4l9UCpxdoZJ/+vYgh3awFBEFngI2wQbv+eLeOW5LD6mkTw/Vn7FLTGVFC4Ziq/aZ2Kcp2YXrSdfPl9W8qqlERa3i3N9UA6k92NdJjR3Uff7SQtspYLbBsB"}</script>
@@ -271,14 +295,33 @@ function start(list) {
   open(sorted[0]);
 }
 
+const input = document.getElementById('password');
+const button = document.getElementById('open');
+const card = document.getElementById('card');
+
+// Submit on Enter explicitly, ignoring the Enter that only confirms an input-method candidate.
+input.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.isComposing) return;
+  event.preventDefault();
+  form.requestSubmit();
+});
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  status.textContent = 'Decrypting…';
+  if (button.disabled) return;
+  button.disabled = true;
+  card.classList.remove('shake');
+  status.className = '';
+  status.textContent = '解密中… Decrypting';
   let list;
   try {
-    list = await decrypt(document.getElementById('password').value);
+    list = await decrypt(input.value);
   } catch {
-    status.textContent = 'Wrong password.';
+    status.textContent = '密码错误 Wrong password';
+    status.className = 'error';
+    card.classList.add('shake');
+    button.disabled = false;
+    input.select();
     return;
   }
   form.reset();

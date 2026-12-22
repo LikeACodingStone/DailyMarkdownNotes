@@ -67,7 +67,8 @@ def lock():
     password = ask('Password: ')
     if len(password) < 10:
         sys.exit('Use at least 10 characters: the page is public, so anyone can try guesses.')
-    if ask('Again: ') != password:
+    # Confirm only in a terminal. A typo is harmless: Sean/ is still here, so just run again.
+    if sys.stdin is not None and sys.stdin.isatty() and ask('Again: ') != password:
         sys.exit('The passwords do not match.')
 
     files = [{'p': p.relative_to(SOURCE).as_posix(), 'b': b64(p.read_bytes())} for p in paths]
