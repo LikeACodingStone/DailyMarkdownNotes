@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Sean/QuicklyArriveLinks.md",
-                "mode": "source",
+                "file": "scripts/lock_private.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "QuicklyArriveLinks"
+              "title": "lock_private"
             }
           }
         ]
@@ -198,16 +198,18 @@
   },
   "active": "ac737c87daa25f92",
   "lastOpenFiles": [
-    "scripts/lock_private.md",
-    "scripts/gist-url-for-copy.md",
     "Sean/QuicklyArriveLinks.md",
+    "Sean/sample.md",
     "Sean/sample.png",
+    "scripts/lock_private.md",
+    "Aurix Checking.md",
+    "Markdown_Grammer.md",
+    "Untitled.canvas",
+    "scripts/gist-url-for-copy.md",
     "scripts/vendor/LICENSE-marked.md",
     "scripts/py_absort_gist_url.md",
     "scripts/py_update_readme.md",
     "Sean.md",
-    "Sean/sample.md",
-    "Markdown_Grammer.md",
     "Android/Android-Studio Gradle.md",
     "private.html",
     "Sean",
@@ -221,13 +223,10 @@
     "Linux/Ubuntu Chinese Locale & Input.md",
     "Linux/Ubuntu Disk, Mount & LVM.md",
     "Linux/Ubuntu KVM Virtual Machines.md",
-    "Untitled.canvas",
     "README.md",
     "Inbox/Entertainment.md",
     "Inbox/Ankidroid.md",
     "Inbox/anki_fsrs_optimization_guide.md",
-    "Inbox/Windows_Plugins.md",
-    "Inbox/Windows_Develop_ToolList.md",
     "_site/index.html",
     "_site",
     "Linux/Untitled",

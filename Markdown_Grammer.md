@@ -91,11 +91,35 @@ your code here
 ```
 ````
 
-### Block
-<div style="border: 1px solid #999; padding: 12px; border-radius: 6px;">
-这里是方框内部的内容。
-可以写多行，也可以使用其他 HTML 标签。`<br>`
-<-div style="border: 1px solid #999; padding: 12px; border-radius: 6px;">`<br>`
-<-/div>
 
+### Block
+
+<div style="border: 1px solid #999; padding: 12px; border-radius: 6px;">
+这里是方框内部的内容。<br>
+可以写多行，也可以使用其他 HTML 标签。
 </div>
+
+***
+
+<div style="border: 3px solid #333; padding: 10px; border-radius: 8px;">
+<span style="color: red;">Aurix Checking</span><br>
+<span style="color: green;">Aurix Checking</span><br>
+</div>
+
+***
+## Development Modules
+
+### Automotive
+- [[Aurix Checking]]
+- [[AUTOSAR]]
+- [[CAN Communication]]
+
+### Android
+- [[AOSP Build]]
+- [[Android Framework]]
+- [[Android Debugging]]
+
+### Linux
+- [[Linux Administration]]
+- [[Linux Network]]
+- [[Linux Kernel]]
