@@ -94,33 +94,20 @@
             "id": "009dc24d292046ca",
             "type": "leaf",
             "state": {
-              "type": "backlink",
-              "state": {
-                "file": "ZTokyoBigsiteLogs/Neusoft/For_PDF_Export/Ubuntu Android Studio Setup.md",
-                "collapseAll": false,
-                "extraContext": false,
-                "sortOrder": "alphabetical",
-                "showSearch": false,
-                "searchQuery": "",
-                "backlinkCollapsed": false,
-                "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "Backlinks"
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           },
           {
             "id": "411744cab0cf85af",
             "type": "leaf",
             "state": {
-              "type": "outgoing-link",
-              "state": {
-                "file": "ZTokyoBigsiteLogs/Neusoft/For_PDF_Export/Ubuntu Android Studio Setup.md",
-                "linksCollapsed": false,
-                "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "Outgoing links"
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           },
           {
@@ -196,18 +183,17 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "d7a218b4713ef2e2",
+  "active": "eb8a37b9c905a4cf",
   "lastOpenFiles": [
+    "_site/index.html",
+    "_site",
     "scripts/gist-url-for-copy.md",
     "Linux/Ubuntu Users, Permissions & Delete Protection.md",
-    "ZTokyoBigsiteLogs/Neusoft/Task/password.md",
     "Linux/Ubuntu_24.04_WiFi_Hotspot_Manual.md",
     "Linux/Untitled",
     "Linux/Ubuntu Network.md",
     "Android/aosp task.md",
-    "ZTokyoBigsiteLogs/Neusoft/Task/handover 12-03.md",
     "Linux/Ubuntu KVM Virtual Machines.md",
-    "ZTokyoBigsiteLogs/Neusoft/Task/CCS2_Bosch_DebugAllAPP.md",
     "Tools/VMware Fixes.md",
     "Tools/VS Code Setup.md",
     "Tools/Visual Studio Build Errors.md",
@@ -224,7 +210,6 @@
     "Git_Repo/git-cmd-summary.md",
     "Git_Repo/Git-change-previous-commit-message.md",
     "gist_code/vpn_auto_login.md",
-    "gist_code/repo-error-case-summary.md",
     "_assets/_Images/Pasted image 20261202161409.png",
     "_assets/_Images/Pasted image 20261201160729.png",
     "_assets/_Images/Pasted image 20261201160702.png",
@@ -244,7 +229,6 @@
     "_assets/shared/RunMQTT.bat",
     "_assets/shared/config",
     "_assets/shared",
-    "_assets/_Images",
     "Untitled 1.canvas",
     "Untitled 2.canvas"
   ]

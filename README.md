@@ -89,9 +89,11 @@
 
 <!-- END AUTO NAVIGATION -->
 
-## 工作记录
+## 全文搜索
 
-工作记录位于 `ZTokyoBigsiteLogs`，不纳入本页自动导航。
+[打开笔记搜索页面](https://likeacodingstone.github.io/DailyMarkdownNotes/)，可搜索仓库内所有笔记和脚本的内容。推送到 `main` 后自动更新。
+
+本地使用：运行 `python3 scripts/build_search.py`，然后用浏览器打开 `_site/index.html`。
 
 ## 使用方法
 
