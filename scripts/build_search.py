@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {'.obsidian', '.trash', '.git', '.github', '__pycache__'}
+SKIP_DIRS = {'.obsidian', 'vendor', '.trash', '.git', '.github', '__pycache__'}
 MAX_BYTES = 1_000_000
 
 

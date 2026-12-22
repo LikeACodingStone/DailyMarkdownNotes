@@ -58,6 +58,9 @@ def lock():
         iv, json.dumps(files).encode('utf-8'), None)
     box = {'iterations': ITERATIONS, 'salt': b64(salt), 'iv': b64(iv), 'data': b64(data)}
     page = TEMPLATE.read_text(encoding='utf-8').replace('__DATA__', json.dumps(box))
+    # The libraries are built into the page so that it loads no script from other sites.
+    for marker, name in (('__MARKED__', 'marked.min.js'), ('__PURIFY__', 'purify.min.js')):
+        page = page.replace(marker, (ROOT / 'scripts' / 'vendor' / name).read_text(encoding='utf-8'))
     TARGET.write_text(page, encoding='utf-8')
     print(f'Encrypted {len(files)} files -> {TARGET.name}. Now commit and push it.')
 

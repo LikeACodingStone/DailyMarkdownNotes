@@ -3,34 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data: https:; media-src blob:; frame-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>Private</title>
 <style>
-  :root { color-scheme: light dark; }
-  body { font: 15px/1.5 system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 16px; }
+  :root { color-scheme: light dark; --line: #8884; --accent: #7c5cff; }
+  body { font: 16px/1.6 system-ui, sans-serif; margin: 0; }
   input, button { padding: 10px; font-size: 16px; }
-  pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 8px; border: 1px solid #8886; }
+  #lock { padding: 16px; }
+  #app { display: flex; min-height: 100vh; }
+  #app[hidden] { display: none; }
+  nav { width: 240px; flex: none; border-right: 1px solid var(--line); padding: 12px; overflow-wrap: anywhere; }
+  nav a { display: block; padding: 3px 8px; border-radius: 4px; color: inherit; text-decoration: none; cursor: pointer; }
+  nav a:hover, nav a.active { background: #7c5cff33; }
+  main { flex: 1; min-width: 0; max-width: 800px; margin: 0 auto; padding: 16px 32px 64px; overflow-wrap: break-word; }
+  @media (max-width: 700px) {
+    #app { display: block; }
+    nav { width: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    main { padding: 12px 16px; }
+  }
+  a { color: var(--accent); }
+  a.missing { opacity: .5; }
+  h1, h2, h3 { line-height: 1.3; }
   img { max-width: 100%; }
-  summary { padding: 6px 0; cursor: pointer; overflow-wrap: anywhere; }
+  iframe { width: 100%; height: 80vh; border: 1px solid var(--line); }
+  pre { background: #8882; padding: 12px; border-radius: 6px; overflow-x: auto; }
+  code { background: #8882; padding: 1px 4px; border-radius: 4px; font-size: .9em; }
+  pre code { background: none; padding: 0; }
+  pre.plain { white-space: pre-wrap; }
+  table { border-collapse: collapse; display: block; overflow-x: auto; }
+  th, td { border: 1px solid var(--line); padding: 4px 10px; }
+  blockquote { margin: 12px 0; padding: 0 16px; border-left: 3px solid var(--accent); }
+  .callout { --c: 68,138,255; background: rgba(var(--c), .12); border-left-color: rgb(var(--c)); border-radius: 6px; padding: 4px 16px; }
+  .callout-title { font-weight: 600; color: rgb(var(--c)); margin: 8px 0; cursor: default; }
+  details.callout > summary { cursor: pointer; }
+  .callout.tip, .callout.success { --c: 0,170,130; }
+  .callout.warning, .callout.question { --c: 233,150,0; }
+  .callout.danger, .callout.failure, .callout.bug { --c: 233,60,70; }
+  li:has(> input[type=checkbox]) { list-style: none; margin-left: -1.4em; }
 </style>
 </head>
 <body>
-<h1>Private</h1>
-<form id="form">
-  <input id="password" type="password" placeholder="Password" autocomplete="current-password" required autofocus>
-  <button>Open</button>
-</form>
-<p id="status"></p>
-<div id="files"></div>
+<div id="lock">
+  <h1>Private</h1>
+  <form id="form">
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password" required autofocus>
+    <button>Open</button>
+  </form>
+  <p id="status"></p>
+</div>
+<div id="app" hidden><nav id="files"></nav><main id="view"></main></div>
 <script type="application/json" id="data">__DATA__</script>
+<script>__MARKED__</script>
+<script>__PURIFY__</script>
 <script>
 const box = JSON.parse(document.getElementById('data').textContent);
 const form = document.getElementById('form');
 const status = document.getElementById('status');
-const list = document.getElementById('files');
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-const IMAGES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif',
-                 webp: 'image/webp', svg: 'image/svg+xml' };
+const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif',
+               webp: 'image/webp', svg: 'image/svg+xml', bmp: 'image/bmp', pdf: 'application/pdf',
+               mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', mp4: 'video/mp4', webm: 'video/webm' };
 
 async function decrypt(password) {
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password),
@@ -42,44 +75,202 @@ async function decrypt(password) {
   return JSON.parse(new TextDecoder().decode(plain));
 }
 
-// Text is shown as text, never as HTML; images inline; anything else as a download.
-function show(file) {
-  const item = document.createElement('details');
-  const title = document.createElement('summary');
-  title.textContent = file.p;
-  item.append(title);
-  const data = bytes(file.b);
-  const name = file.p.split('/').pop();
-  const type = IMAGES[name.split('.').pop().toLowerCase()];
+const view = document.getElementById('view');
+const nav = document.getElementById('files');
+const files = new Map();   // path -> { p, data, url }
+
+const baseName = p => p.split('/').pop();
+const extension = p => baseName(p).includes('.') ? p.split('.').pop().toLowerCase() : '';
+const escapeHtml = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function blobUrl(file) {
+  file.url ||= URL.createObjectURL(new Blob([file.data],
+    { type: MIME[extension(file.p)] || 'application/octet-stream' }));
+  return file.url;
+}
+
+// Resolve a link the way Obsidian does: next to the note, from the top, then by name anywhere.
+function find(target, from) {
+  const folder = from.split('/').slice(0, -1);
+  const relative = [...folder];
+  for (const part of target.split('/')) {
+    if (part === '..') relative.pop();
+    else if (part && part !== '.') relative.push(part);
+  }
+  const names = [relative.join('/'), target.replace(/^(\.?\/)+/, '')]
+    .flatMap(n => [n, n + '.md']).map(n => n.toLowerCase());
+  const paths = [...files.keys()];
+  for (const name of names) {
+    const hit = paths.find(p => p.toLowerCase() === name);
+    if (hit) return files.get(hit);
+  }
+  const hit = paths.find(p => names.some(n => p.toLowerCase().endsWith('/' + n)));
+  return hit && files.get(hit);
+}
+
+// Obsidian syntax that Markdown lacks. As parser extensions they leave code blocks alone.
+const inline = (name, start, rule, renderer) => ({
+  name, level: 'inline',
+  start: src => src.indexOf(start),
+  tokenizer(src) {
+    const match = rule.exec(src);
+    if (match) return { type: name, raw: match[0], match, tokens: this.lexer.inlineTokens(match[1] || '') };
+  },
+  renderer,
+});
+
+marked.use({
+  gfm: true,
+  breaks: true,
+  extensions: [
+    inline('embed', '![[', /^!\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/, t =>
+      `<span data-embed="${escapeHtml(t.match[1].trim())}" data-size="${escapeHtml(t.match[2] || '')}"></span>`),
+    inline('wikilink', '[[', /^\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/, t =>
+      `<a data-wiki="${escapeHtml(t.match[1].trim())}">${escapeHtml(t.match[2] || t.match[1])}</a>`),
+    { ...inline('highlight', '==', /^==(?=\S)([\s\S]*?\S)==/, null),
+      renderer(token) { return `<mark>${this.parser.parseInline(token.tokens)}</mark>`; } },
+    inline('comment', '%%', /^%%[\s\S]*?%%/, () => ''),
+  ],
+});
+
+// "> [!note] Title" blockquotes become callouts; "-" or "+" after the type makes them foldable.
+function callouts(root) {
+  for (const quote of root.querySelectorAll('blockquote')) {
+    const first = quote.firstElementChild;
+    const match = first && first.tagName === 'P' && /^\[!([\w-]+)\]([+-]?)[ \t]*/.exec(first.innerHTML);
+    if (!match) continue;
+    const [marker, type, fold] = match;
+    const rest = first.innerHTML.slice(marker.length);
+    const cut = rest.search(/<br>|\n/);
+    const box = el(fold ? 'details' : 'div', undefined, 'callout ' + type.toLowerCase());
+    if (fold === '+') box.open = true;
+    const title = el(fold ? 'summary' : 'div', undefined, 'callout-title');
+    title.innerHTML = (cut < 0 ? rest : rest.slice(0, cut)) || type[0].toUpperCase() + type.slice(1);
+    first.innerHTML = cut < 0 ? '' : rest.slice(cut).replace(/^(<br>|\n)/, '');
+    if (!first.innerHTML.trim()) first.remove();
+    box.append(title, ...quote.childNodes);
+    quote.replaceWith(box);
+  }
+}
+
+// Pictures, audio, video and PDF as elements; anything else as a download link.
+function media(file, size) {
+  const type = MIME[extension(file.p)] || '';
+  const kind = type.split('/')[0];
+  const tag = kind === 'image' ? 'img' : kind === 'audio' || kind === 'video' ? kind
+    : type === 'application/pdf' ? 'iframe' : 'a';
+  const node = el(tag);
+  if (tag === 'a') {
+    node.href = blobUrl(file);
+    node.download = baseName(file.p);
+    node.textContent = 'Download ' + baseName(file.p);
+    return node;
+  }
+  node.src = blobUrl(file);
+  if (tag === 'img') node.alt = baseName(file.p);
+  if (tag === 'audio' || tag === 'video') node.controls = true;
+  const dimensions = /^(\d+)(?:x(\d+))?$/.exec(size || '');
+  if (dimensions) {
+    node.width = +dimensions[1];
+    if (dimensions[2]) node.height = +dimensions[2];
+  }
+  return node;
+}
+
+const decode = s => { try { return decodeURIComponent(s); } catch { return s; } };
+
+function linkTo(node, target, from) {
+  const [path, heading] = target.split('#');
+  const file = path ? find(path, from) : files.get(from);
+  node.href = '#';
+  if (!file) node.classList.add('missing');
+  node.onclick = event => { event.preventDefault(); if (file) open(file, heading); };
+}
+
+function markdown(source, path, depth) {
+  const root = el('div');
+  const front = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(source);
+  if (front) { root.append(el('pre', front[1], 'plain')); source = source.slice(front[0].length); }
+  const body = el('div');
+  // Note HTML is sanitised: scripts and event handlers are removed.
+  body.innerHTML = DOMPurify.sanitize(marked.parse(source), { FORBID_TAGS: ['style', 'form'] });
+  root.append(body);
+  callouts(body);
+  for (const a of body.querySelectorAll('a')) {
+    const href = a.getAttribute('href');
+    if (a.dataset.wiki) linkTo(a, a.dataset.wiki, path);
+    else if (href && !/^[a-z][a-z0-9+.-]*:/i.test(href)) linkTo(a, decode(href), path);
+    else if (href) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  }
+  for (const img of body.querySelectorAll('img')) {
+    const src = img.getAttribute('src') || '';
+    const [alt, size] = (img.alt || '').split('|');
+    if (/^[a-z][a-z0-9+.-]*:/i.test(src)) { if (size) img.width = parseInt(size, 10); continue; }
+    const file = find(decode(src), path);
+    if (file) img.replaceWith(media(file, size || (/^\d+(x\d+)?$/.test(alt) ? alt : '')));
+  }
+  for (const span of body.querySelectorAll('span[data-embed]')) {
+    const file = find(span.dataset.embed.split('#')[0], path);
+    if (!file) span.textContent = `![[${span.dataset.embed}]] (not found)`;
+    else if (extension(file.p) !== 'md') span.replaceWith(media(file, span.dataset.size));
+    else if (depth < 3) {
+      const quote = el('blockquote');
+      quote.append(markdown(new TextDecoder().decode(file.data), file.p, depth + 1));
+      span.replaceWith(quote);
+    }
+  }
+  return root;
+}
+
+function open(file, heading) {
+  view.replaceChildren();
+  for (const a of nav.children) a.classList.toggle('active', a.dataset.path === file.p);
   let text = null;
-  if (!type && !data.includes(0)) {
-    try { text = new TextDecoder('utf-8', { fatal: true }).decode(data); } catch {}
+  if (!MIME[extension(file.p)] && !file.data.includes(0)) {
+    try { text = new TextDecoder('utf-8', { fatal: true }).decode(file.data); } catch {}
   }
-  if (text !== null) {
-    const pre = document.createElement('pre');
-    pre.textContent = text;
-    item.append(pre);
-  } else {
-    const url = URL.createObjectURL(new Blob([data], { type: type || 'application/octet-stream' }));
-    const node = document.createElement(type ? 'img' : 'a');
-    if (type) { node.src = url; node.alt = name; }
-    else { node.href = url; node.download = name; node.textContent = 'Download ' + name; }
-    item.append(node);
+  if (text === null) view.append(media(file));
+  else if (extension(file.p) === 'md') view.append(markdown(text, file.p, 0));
+  else view.append(el('pre', text, 'plain'));
+  const target = heading && [...view.querySelectorAll('h1,h2,h3,h4,h5,h6')]
+    .find(h => h.textContent.trim().toLowerCase() === heading.trim().toLowerCase());
+  if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+}
+
+function start(list) {
+  for (const item of list) files.set(item.p, { p: item.p, data: bytes(item.b) });
+  const sorted = [...files.values()].sort((a, b) =>
+    (extension(b.p) === 'md') - (extension(a.p) === 'md') || a.p.localeCompare(b.p));
+  for (const file of sorted) {
+    const link = el('a', file.p.replace(/\.md$/i, ''));
+    link.dataset.path = file.p;
+    link.onclick = () => open(file);
+    nav.append(link);
   }
-  list.append(item);
+  document.getElementById('lock').hidden = true;
+  document.getElementById('app').hidden = false;
+  open(sorted[0]);
 }
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
   status.textContent = 'Decrypting…';
+  let list;
   try {
-    const files = await decrypt(document.getElementById('password').value);
-    form.remove();
-    status.textContent = `${files.length} files`;
-    files.forEach(show);
+    list = await decrypt(document.getElementById('password').value);
   } catch {
     status.textContent = 'Wrong password.';
+    return;
   }
+  form.reset();
+  start(list);
 });
 </script>
 </body>
