@@ -47,8 +47,8 @@ def lock():
     if not paths:
         sys.exit(f'Nothing to encrypt: put files in {SOURCE} first.')
     password = getpass.getpass('Password: ')
-    if len(password) < 12:
-        sys.exit('Use at least 12 characters: the page is public, so anyone can try guesses.')
+    if len(password) < 10:
+        sys.exit('Use at least 10 characters: the page is public, so anyone can try guesses.')
     if getpass.getpass('Again: ') != password:
         sys.exit('The passwords do not match.')
 
