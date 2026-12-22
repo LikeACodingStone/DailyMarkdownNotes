@@ -18,6 +18,7 @@
 - [Ubuntu VPN & Custom Launchers](Linux/Ubuntu%20VPN%20&%20Custom%20Launchers.md)
 - [Ubuntu xrdp MATE Remote Desktop](Linux/Ubuntu%20xrdp%20MATE%20Remote%20Desktop.md)
 - [Ubuntu-quick-search](Linux/Ubuntu-quick-search.md)
+- [Ubuntu_24.04_WiFi_Hotspot_Manual](Linux/Ubuntu_24.04_WiFi_Hotspot_Manual.md)
 
 ## Windows
 
@@ -67,12 +68,6 @@
 - [VMware Fixes](Tools/VMware%20Fixes.md)
 - [VS Code Setup](Tools/VS%20Code%20Setup.md)
 
-## Japanese
-
-- [202602](Japanese/202602.md)
-- [202603](Japanese/202603.md)
-- [N3_Grammer](Japanese/N3_Grammer.md)
-
 ## AI
 
 - [AMD AI搭建](AI/AMD%20AI%E6%90%AD%E5%BB%BA.md)
@@ -82,9 +77,11 @@
 
 - [anki_fsrs_optimization_guide](Inbox/anki_fsrs_optimization_guide.md)
 - [Ankidroid](Inbox/Ankidroid.md)
+- [Entertainment](Inbox/Entertainment.md)
 - [Kindle_PW4_Jailbreak_KOReader](Inbox/Kindle_PW4_Jailbreak_KOReader.md)
 - [Obsidian settings](Inbox/Obsidian%20settings.md)
 - [Obsidian+git+gist](Inbox/Obsidian+git+gist.md)
+- [ptyxis-install-xrdp](Inbox/ptyxis-install-xrdp.md)
 - [RepoNote_Android_GitHub_Setup](Inbox/RepoNote_Android_GitHub_Setup.md)
 - [VSCODE_Plugins](Inbox/VSCODE_Plugins.md)
 - [Windows_Develop_ToolList](Inbox/Windows_Develop_ToolList.md)
