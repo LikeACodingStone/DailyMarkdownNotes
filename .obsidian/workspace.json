@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "781e5a021379bc88",
+        "id": "841b724eb851c387",
         "type": "tabs",
         "children": [
           {
-            "id": "d7a218b4713ef2e2",
+            "id": "ac737c87daa25f92",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "scripts/py_update_readme.md",
-                "mode": "preview",
+                "file": "Sean/QuicklyArriveLinks.md",
+                "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "py_update_readme"
+              "title": "QuicklyArriveLinks"
             }
           }
         ]
@@ -94,20 +94,33 @@
             "id": "009dc24d292046ca",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
+              "type": "backlink",
+              "state": {
+                "file": "ZTokyoBigsiteLogs/Neusoft/For_PDF_Export/Ubuntu Android Studio Setup.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
             }
           },
           {
             "id": "411744cab0cf85af",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
+              "type": "outgoing-link",
+              "state": {
+                "file": "ZTokyoBigsiteLogs/Neusoft/For_PDF_Export/Ubuntu Android Studio Setup.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
             }
           },
           {
@@ -183,33 +196,41 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "eb8a37b9c905a4cf",
+  "active": "ac737c87daa25f92",
   "lastOpenFiles": [
+    "scripts/lock_private.md",
+    "scripts/gist-url-for-copy.md",
+    "Sean/QuicklyArriveLinks.md",
+    "Sean/sample.png",
+    "scripts/vendor/LICENSE-marked.md",
+    "scripts/py_absort_gist_url.md",
+    "scripts/py_update_readme.md",
+    "Sean.md",
+    "Sean/sample.md",
+    "Markdown_Grammer.md",
+    "Android/Android-Studio Gradle.md",
+    "private.html",
+    "Sean",
+    "Android/aosp task.md",
+    "Android/windows adb识别异常处理.md",
+    "Android/adb.md",
+    "Android/Android Studio.md",
+    "Git_Repo/Git-change-previous-commit-message.md",
+    "Programming/Python Setup & PyInstaller.md",
+    "Linux/Ubuntu Android Waydroid & ReDroid.md",
+    "Linux/Ubuntu Chinese Locale & Input.md",
+    "Linux/Ubuntu Disk, Mount & LVM.md",
+    "Linux/Ubuntu KVM Virtual Machines.md",
+    "Untitled.canvas",
+    "README.md",
+    "Inbox/Entertainment.md",
+    "Inbox/Ankidroid.md",
+    "Inbox/anki_fsrs_optimization_guide.md",
+    "Inbox/Windows_Plugins.md",
+    "Inbox/Windows_Develop_ToolList.md",
     "_site/index.html",
     "_site",
-    "scripts/gist-url-for-copy.md",
-    "Linux/Ubuntu Users, Permissions & Delete Protection.md",
-    "Linux/Ubuntu_24.04_WiFi_Hotspot_Manual.md",
     "Linux/Untitled",
-    "Linux/Ubuntu Network.md",
-    "Android/aosp task.md",
-    "Linux/Ubuntu KVM Virtual Machines.md",
-    "Tools/VMware Fixes.md",
-    "Tools/VS Code Setup.md",
-    "Tools/Visual Studio Build Errors.md",
-    "Tools/Visual Studio Setup & Debug.md",
-    "Tools/Beyond Compare.md",
-    "scripts/py_absort_gist_url.md",
-    "Programming/Building QJson on Windows.md",
-    "Programming/C++, gcc & Java Notes.md",
-    "Inbox/anki_fsrs_optimization_guide.md",
-    "Git_Repo/repo-usually-error-case.md",
-    "Git_Repo/git-reset-user-name.md",
-    "Git_Repo/git-hooks-related.md",
-    "Git_Repo/git-config-two-account.md",
-    "Git_Repo/git-cmd-summary.md",
-    "Git_Repo/Git-change-previous-commit-message.md",
-    "gist_code/vpn_auto_login.md",
     "_assets/_Images/Pasted image 20261202161409.png",
     "_assets/_Images/Pasted image 20261201160729.png",
     "_assets/_Images/Pasted image 20261201160702.png",
@@ -218,17 +239,12 @@
     "_assets/_Images/Pasted image 20261202161442.png",
     "_assets/_Images/Pasted image 20261208155955.png",
     "_assets/_Images/Pasted image 20261202161413.png",
-    "Untitled.canvas",
     "_assets/_Images/Pasted image 20261027182104.png",
     "scripts/__pycache__/py_absort_gist_url.cpython-312.pyc",
     "scripts/__pycache__",
     "scripts/py_absort_gist_url.py",
     "[Git_Version_Control](Git_Version_Control.md)t",
     "scripts/py_update_readme.py",
-    "_assets/_Images/Pasted image 20261016153731.png",
-    "_assets/shared/RunMQTT.bat",
-    "_assets/shared/config",
-    "_assets/shared",
     "Untitled 1.canvas",
     "Untitled 2.canvas"
   ]

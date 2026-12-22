@@ -34,6 +34,24 @@ def derive(password, salt, iterations):
     return hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, iterations, 32)
 
 
+def ask(prompt):
+    """Read a password in the terminal, or in a window when there is none (Execute Code)."""
+    if sys.stdin is not None and sys.stdin.isatty():
+        return getpass.getpass(prompt)
+    import tkinter
+    from tkinter import simpledialog
+    window = tkinter.Tk()
+    window.withdraw()
+    window.attributes('-topmost', True)
+    try:
+        password = simpledialog.askstring('Sean', prompt, show='*', parent=window)
+    finally:
+        window.destroy()
+    if password is None:
+        sys.exit('Cancelled.')
+    return password
+
+
 def decrypt(password):
     """Return the files stored in private.html; raises InvalidTag on a wrong password."""
     box = json.loads(DATA.search(TARGET.read_text(encoding='utf-8')).group(1))
@@ -46,10 +64,10 @@ def lock():
     paths = sorted(p for p in SOURCE.rglob('*') if p.is_file() and not p.is_symlink())
     if not paths:
         sys.exit(f'Nothing to encrypt: put files in {SOURCE} first.')
-    password = getpass.getpass('Password: ')
+    password = ask('Password: ')
     if len(password) < 10:
         sys.exit('Use at least 10 characters: the page is public, so anyone can try guesses.')
-    if getpass.getpass('Again: ') != password:
+    if ask('Again: ') != password:
         sys.exit('The passwords do not match.')
 
     files = [{'p': p.relative_to(SOURCE).as_posix(), 'b': b64(p.read_bytes())} for p in paths]
@@ -67,7 +85,7 @@ def lock():
 
 def unlock():
     try:
-        files = decrypt(getpass.getpass('Password: '))
+        files = decrypt(ask('Password: '))
     except InvalidTag:
         sys.exit('Wrong password.')
     root = SOURCE.resolve()
