@@ -4,8 +4,8 @@
   python3 scripts/import_to_sean.py <folder> [<folder> ...]
 
 - every movies_details folder under them is copied to Sean/movies_details
-- the newest export in FreeDark_0004_All_Weblinks/bookmarks is copied to Sean/bookmarks
-  and turned into Sean/bookmarks.md
+- the newest export in FreeDark_0004_All_Weblinks/bookmarks is turned into
+  Sean/bookmarks.md (the export itself is not copied)
 Both are replaced on every run, so edit the originals, not the copies.
 Then lock_private.py asks for the password and rebuilds private.html.
 """
@@ -101,12 +101,6 @@ def copy_movies(folders):
 
 def copy_bookmarks(exports):
     latest = max(exports, key=age)
-    target = SEAN / 'bookmarks'
-    if target.exists():
-        shutil.rmtree(target)
-    target.mkdir(parents=True)
-    shutil.copyfile(latest, target / latest.name)
-
     parser = Bookmarks()
     parser.feed(latest.read_text(encoding='utf-8-sig', errors='replace'))
     parser.close()
