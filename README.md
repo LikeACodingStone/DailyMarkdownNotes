@@ -2,12 +2,19 @@
 
 按主题找笔记；不知道放哪里时，先放 Inbox。Git 保存历史，Gist 分享选定笔记。
 
+## 全文搜索
+
+[打开笔记搜索页面](https://likeacodingstone.github.io/DailyMarkdownNotes/)，可搜索仓库内所有笔记和脚本的内容。推送到 `main` 后自动更新。
+
+本地使用：运行 `python3 scripts/build_search.py`，然后用浏览器打开 `_site/index.html`。
+
 🔒 [Private notes (password required)](https://likeacodingstone.github.io/DailyMarkdownNotes/private.html)
 
 <!-- BEGIN AUTO NAVIGATION -->
 
 ## Linux
 
+- [ssh-remote-access-manual](Linux/ssh-remote-access-manual.md)
 - [Ubuntu Android Waydroid & ReDroid](Linux/Ubuntu%20Android%20Waydroid%20&%20ReDroid.md)
 - [Ubuntu Chinese Locale & Input](Linux/Ubuntu%20Chinese%20Locale%20&%20Input.md)
 - [Ubuntu Disk, Mount & LVM](Linux/Ubuntu%20Disk,%20Mount%20&%20LVM.md)
@@ -29,6 +36,8 @@
 - [ThinkPad USB Ports All Dead](Windows/ThinkPad%20USB%20Ports%20All%20Dead.md)
 - [Windows Accounts & Permissions](Windows/Windows%20Accounts%20&%20Permissions.md)
 - [Windows Quick Tips](Windows/Windows%20Quick%20Tips.md)
+- [WSL Ubuntu SSH Private Key & Windows SmartGit](Windows/WSL%20Ubuntu%20SSH%20Private%20Key%20&%20Windows%20SmartGit.md)
+- [WSL_Ubuntu24_D_Disk_Install](Windows/WSL_Ubuntu24_D_Disk_Install.md)
 
 ## Git_Repo
 
@@ -90,12 +99,6 @@
 - [Windows_Plugins](Inbox/Windows_Plugins.md)
 
 <!-- END AUTO NAVIGATION -->
-
-## 全文搜索
-
-[打开笔记搜索页面](https://likeacodingstone.github.io/DailyMarkdownNotes/)，可搜索仓库内所有笔记和脚本的内容。推送到 `main` 后自动更新。
-
-本地使用：运行 `python3 scripts/build_search.py`，然后用浏览器打开 `_site/index.html`。
 
 ## 使用方法
 
