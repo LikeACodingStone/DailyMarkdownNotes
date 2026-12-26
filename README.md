@@ -15,6 +15,7 @@
 ## Linux
 
 - [ssh-remote-access-manual](Linux/ssh-remote-access-manual.md)
+- [Ubuntu 26.04 Japanese & Chinese Input](Linux/Ubuntu%2026.04%20Japanese%20&%20Chinese%20Input.md)
 - [Ubuntu Android Waydroid & ReDroid](Linux/Ubuntu%20Android%20Waydroid%20&%20ReDroid.md)
 - [Ubuntu Chinese Locale & Input](Linux/Ubuntu%20Chinese%20Locale%20&%20Input.md)
 - [Ubuntu Disk, Mount & LVM](Linux/Ubuntu%20Disk,%20Mount%20&%20LVM.md)
