@@ -13,15 +13,33 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Sean/QuicklyArriveLinks.md",
-                "mode": "preview",
-                "source": false
+                "file": "Git_Repo/git-hooks-related.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "QuicklyArriveLinks"
+              "title": "git-hooks-related"
+            }
+          },
+          {
+            "id": "b49f76a3f5efb39d",
+            "type": "leaf",
+            "state": {
+              "type": "split-diff-view",
+              "state": {
+                "aFile": "Linux/Ubuntu Speaker Buzz When Idle.md",
+                "bFile": "Linux/Ubuntu Speaker Buzz When Idle.md",
+                "aRef": ""
+              },
+              "icon": "diff",
+              "title": "Diff: Ubuntu Speaker Buzz When Idle  (Working Tree)"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -43,7 +61,7 @@
                 "sortOrder": "alphabetical",
                 "autoReveal": false,
                 "showSearch": true,
-                "searchQuery": ""
+                "searchQuery": "anki"
               },
               "icon": "lucide-folder-closed",
               "title": "Files"
@@ -196,37 +214,38 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "ac737c87daa25f92",
+  "active": "b49f76a3f5efb39d",
   "lastOpenFiles": [
+    "Inbox/Ankidroid.md",
+    "Inbox/anki_fsrs_optimization_guide.md",
+    "file:/run/media/acdc/ACDC_HD1T/github/A_Main_FreeDark/FreeDark_0003_GuitarPro_Music/01 Blues_30Day_Practice/days/day01.md",
+    "Git_Repo/git-hooks-related.md",
+    "Git_Repo/Git-change-previous-commit-message.md",
+    "Git_Repo/git-cmd-summary.md",
+    "Git_Repo/git-reset-user-name.md",
+    "Git_Repo/git-config-two-account.md",
+    "Git_Repo/repo-usually-error-case.md",
+    "Linux/ssh-remote-access-manual.md",
+    "Linux/Ubuntu Android Waydroid & ReDroid.md",
+    "Inbox/Windows_Develop_ToolList.md",
+    "Inbox/Windows_Plugins.md",
+    "Inbox/RepoNote_Android_GitHub_Setup.md",
+    "Inbox/Obsidian settings.md",
+    "Inbox/Kindle_PW4_Jailbreak_KOReader.md",
+    "Inbox/Obsidian+git+gist.md",
+    "Inbox/Entertainment.md",
+    "README.md",
+    "AI/Ubuntu24.04 搭建AMD GPU工具链.md",
+    "AI/AMD AI搭建.md",
     "scripts/lock_private.md",
     "scripts/gist-url-for-copy.md",
     "Sean/QuicklyArriveLinks.md",
     "Sean/sample.md",
     "Sean/sample.png",
     "Aurix Checking.md",
-    "Markdown_Grammer.md",
     "Untitled.canvas",
-    "scripts/vendor/LICENSE-marked.md",
-    "scripts/py_absort_gist_url.md",
-    "scripts/py_update_readme.md",
-    "Sean.md",
-    "Android/Android-Studio Gradle.md",
     "private.html",
     "Sean",
-    "Android/aosp task.md",
-    "Android/windows adb识别异常处理.md",
-    "Android/adb.md",
-    "Android/Android Studio.md",
-    "Git_Repo/Git-change-previous-commit-message.md",
-    "Programming/Python Setup & PyInstaller.md",
-    "Linux/Ubuntu Android Waydroid & ReDroid.md",
-    "Linux/Ubuntu Chinese Locale & Input.md",
-    "Linux/Ubuntu Disk, Mount & LVM.md",
-    "Linux/Ubuntu KVM Virtual Machines.md",
-    "README.md",
-    "Inbox/Entertainment.md",
-    "Inbox/Ankidroid.md",
-    "Inbox/anki_fsrs_optimization_guide.md",
     "_site/index.html",
     "_site",
     "Linux/Untitled",

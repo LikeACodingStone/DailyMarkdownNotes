@@ -23,6 +23,7 @@
 - [Ubuntu Network](Linux/Ubuntu%20Network.md)
 - [Ubuntu Packages](Linux/Ubuntu%20Packages.md)
 - [Ubuntu Shell Cheat Sheet](Linux/Ubuntu%20Shell%20Cheat%20Sheet.md)
+- [Ubuntu Speaker Buzz When Idle](Linux/Ubuntu%20Speaker%20Buzz%20When%20Idle.md)
 - [Ubuntu System Tweaks](Linux/Ubuntu%20System%20Tweaks.md)
 - [Ubuntu Users, Permissions & Delete Protection](Linux/Ubuntu%20Users,%20Permissions%20&%20Delete%20Protection.md)
 - [Ubuntu VPN & Custom Launchers](Linux/Ubuntu%20VPN%20&%20Custom%20Launchers.md)
